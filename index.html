@@ -9,11 +9,16 @@
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
     header { background: #1e293b; padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #334155; }
     nav { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 700; font-size: 1.25rem; color: #f8fafc; }
+    .logo { display: flex; align-items: center; gap: 0.6rem; }
+    .logo img { height: 42px; width: auto; }
+    .logo span { font-weight: 700; font-size: 1.25rem; color: #f8fafc; }
     .nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
     .nav-links a:hover { color: #fff; }
-    .hero { padding: 4rem 1.5rem; text-align: center; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
-    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; color: #fff; }
+    .hero { padding: 3rem 1.5rem 4rem; text-align: center; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
+    .hero-van { max-width: 520px; margin: 0 auto 1.5rem; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); animation: float 5s ease-in-out infinite; }
+    .hero-van img { width: 100%; height: auto; display: block; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 1rem; color: #fff; }
     .hero p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 2rem; color: #94a3b8; }
     .btn { display: inline-block; background: #2563eb; color: #fff; padding: 0.85rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 0.5rem; }
     .btn:hover { background: #1d4ed8; }
@@ -24,8 +29,6 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
     .card { background: #1e293b; padding: 1.5rem; border-radius: 12px; border: 1px solid #334155; }
     .card h3 { color: #60a5fa; margin-bottom: 0.5rem; }
-    .van { text-align: center; margin: 2rem 0; font-size: 3.5rem; animation: drive 4s infinite ease-in-out; }
-    @keyframes drive { 0%, 100% { transform: translateX(-20px); } 50% { transform: translateX(20px); } }
     .contact-form { max-width: 500px; margin: 2rem auto; display: flex; flex-direction: column; gap: 0.75rem; }
     input, textarea { padding: 0.75rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; }
     .email-box { text-align: center; background: #1e293b; padding: 1.5rem; border-radius: 12px; margin: 2rem auto; max-width: 500px; border: 1px solid #334155; }
@@ -33,15 +36,19 @@
     .email-box a:hover { text-decoration: underline; }
     footer { text-align: center; padding: 2rem; color: #64748b; font-size: 0.9rem; border-top: 1px solid #334155; }
     @media (max-width: 600px) {
-      .hero h1 { font-size: 1.9rem; }
+      .hero h1 { font-size: 1.8rem; }
       .nav-links { display: none; }
+      .logo span { display: none; }
     }
   </style>
 </head>
 <body>
   <header>
     <nav>
-      <div class="logo">Frizer On Time</div>
+      <div class="logo">
+        <img src="logo.png" alt="Frizer Logo">
+        <span>Frizer On Time</span>
+      </div>
       <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#why">Why Us</a>
@@ -51,7 +58,9 @@
   </header>
 
   <div class="hero">
-    <div class="van">🚐</div>
+    <div class="hero-van">
+      <img src="van.jpg" alt="Frizer On Time van on the highway">
+    </div>
     <h1>Expedited Freight. Owner-Operator. No Middlemen.</h1>
     <p>12 years of reliable same-day delivery across the USA, Canada, and Mexico. Your cargo is my personal responsibility.</p>
     <a href="#contact" class="btn">Request a Quote</a>
